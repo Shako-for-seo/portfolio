@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shalva Janashvili — Technical SEO &amp; Digital Marketing</title>
+<meta name="description" content="Technical SEO and digital marketing specialist in Tbilisi. I diagnose why sites lose rankings — crawl budget, rendering, indexation — and fix the machine underneath." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#E9EDEC;
+    --paper-2:#DFE4E2;
+    --ink:#0B1F22;
+    --ink-soft:#36474A;
+    --petrol:#0F4C4A;
+    --petrol-deep:#08312F;
+    --signal:#F2A20C;
+    --signal-warm:#E5552E;
+    --line:#C4CFCC;
+    --line-strong:#9FB0AC;
+    --ok:#1F8F6B;
+    --bad:#D2492B;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit}
+  ::selection{background:var(--signal);color:var(--ink)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono);font-feature-settings:"zero" 1}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--petrol);font-weight:500;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(233,237,236,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(31,143,107,.18)}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:1px solid transparent;transition:.2s}
+  .navlinks a:hover{color:var(--ink);border-color:var(--signal)}
+  .nav-cta{font-family:var(--mono);font-size:13px;color:var(--paper);background:var(--ink);padding:9px 16px;border-radius:2px;text-decoration:none;transition:.2s}
+  .nav-cta:hover{background:var(--petrol)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:2px;font-family:var(--mono);font-size:13px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:78px 0 70px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--petrol);position:relative}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.10em;background:var(--signal);opacity:.85}
+  .hero p.lede{font-size:19px;color:var(--ink-soft);max-width:30em;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:14px;text-decoration:none;padding:13px 22px;border-radius:2px;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:var(--petrol)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--paper-2)}
+
+  /* ---------- CONSOLE (signature) ---------- */
+  .console{
+    background:var(--petrol-deep);color:#CDE7E2;border-radius:6px;
+    font-family:var(--mono);font-size:13.5px;line-height:1.5;
+    box-shadow:0 24px 50px -28px rgba(8,49,47,.7);overflow:hidden;
+    border:1px solid #14403d;
+  }
+  .console-bar{display:flex;align-items:center;gap:7px;padding:11px 15px;background:#0a2a28;border-bottom:1px solid #14403d}
+  .console-bar i{width:10px;height:10px;border-radius:50%;display:block}
+  .console-bar .t{margin-left:10px;font-size:11px;letter-spacing:.12em;color:#6f9b96;text-transform:uppercase}
+  .console-body{padding:18px 18px 20px;min-height:236px}
+  .cline{display:flex;gap:10px;padding:4px 0;opacity:0;transform:translateY(4px);animation:lineIn .4s forwards}
+  .cline .lbl{color:#5f928d;flex-shrink:0}
+  .cline .val{color:#CDE7E2}
+  .cline .flag-bad{color:#FF8A65;font-weight:700}
+  .cline .flag-ok{color:#5FD3A8;font-weight:700}
+  .cline .sig{color:var(--signal)}
+  .cur{display:inline-block;width:8px;height:15px;background:var(--signal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes lineIn{to{opacity:1;transform:none}}
+
+  /* ---------- SIGNALS STRIP ---------- */
+  .signals{border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .signals-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .sig-cell{padding:26px 24px;border-left:1px solid var(--line)}
+  .sig-cell:first-child{border-left:none}
+  .sig-cell .k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);margin-bottom:7px}
+  .sig-cell .v{font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:-.01em}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:42px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.015em}
+  .sec-head .num{font-family:var(--mono);color:var(--line-strong);font-size:14px;font-weight:500}
+
+  /* ---------- CASES ---------- */
+  .case{border:1px solid var(--line);border-radius:6px;background:#EEF2F0;margin-bottom:26px;overflow:hidden}
+  .case-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 30px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .case-top h3{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .case-top .meta{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+  .case-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:5px 9px;border:1px solid var(--line-strong);border-radius:2px;color:var(--petrol);white-space:nowrap}
+  .case-body{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .cstep{padding:24px 30px;border-left:1px solid var(--line)}
+  .cstep:first-child{border-left:none}
+  .cstep .ctitle{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal-warm);margin-bottom:11px;display:flex;align-items:center;gap:7px}
+  .cstep p{font-size:15px;color:var(--ink-soft);line-height:1.62}
+  .cstep p + p{margin-top:9px}
+  .result-row{padding:22px 30px;background:var(--petrol-deep);color:#CDE7E2;font-family:var(--mono);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+  .result-row .rk{color:#5f928d;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .ph{background:var(--signal);color:var(--ink);font-weight:700;padding:1px 7px;border-radius:2px;font-family:var(--mono);font-size:13px}
+  .case-link{font-family:var(--mono);font-size:13px;color:var(--petrol);text-decoration:none;border-bottom:1px solid var(--signal);padding-bottom:1px;white-space:nowrap}
+  .case-link:hover{color:var(--ink)}
+
+  /* ---------- CAPABILITIES ---------- */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .cap{background:var(--paper);padding:26px 24px}
+  .cap h4{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .cap h4 .ix{font-family:var(--mono);font-size:12px;color:var(--line-strong);font-weight:500}
+  .cap ul{list-style:none}
+  .cap li{font-size:14.5px;color:var(--ink-soft);padding:4px 0 4px 16px;position:relative}
+  .cap li::before{content:"›";position:absolute;left:0;color:var(--petrol);font-family:var(--mono)}
+
+  /* ---------- BACKGROUND ---------- */
+  .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .bg-grid p{color:var(--ink-soft);margin-bottom:16px;max-width:34em}
+  .bg-grid p strong{color:var(--ink);font-weight:600}
+  .timeline{border-left:2px solid var(--line-strong);padding-left:22px}
+  .tl{position:relative;padding-bottom:22px}
+  .tl::before{content:"";position:absolute;left:-27px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--petrol);border:2px solid var(--paper)}
+  .tl .when{font-family:var(--mono);font-size:12px;color:var(--signal-warm);letter-spacing:.04em}
+  .tl .what{font-family:var(--display);font-weight:500;font-size:16px;margin:2px 0 1px}
+  .tl .where{font-size:14px;color:var(--ink-soft)}
+
+  /* ---------- TOOLS ---------- */
+  .toolwrap{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+  .chip{font-family:var(--mono);font-size:13px;padding:7px 13px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper);color:var(--ink-soft)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:var(--paper);border-radius:6px;padding:54px 48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .contact h2{font-family:var(--display);font-size:clamp(26px,3.5vw,40px);font-weight:600;letter-spacing:-.015em;color:var(--paper)}
+  .contact p{color:#9db3b1;margin-top:14px;max-width:26em}
+  .contact-list{font-family:var(--mono);font-size:15px;display:grid;gap:14px}
+  .contact-list a{display:flex;gap:12px;text-decoration:none;color:var(--paper);align-items:center;border-bottom:1px solid #1f3a3a;padding-bottom:13px;transition:.2s}
+  .contact-list a:hover{color:var(--signal)}
+  .contact-list .ck{color:#5f928d;width:62px;flex-shrink:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  footer{padding:30px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .signals-grid{grid-template-columns:1fr 1fr}
+    .sig-cell:nth-child(3){border-left:none}
+    .case-body{grid-template-columns:1fr}
+    .cstep{border-left:none;border-top:1px solid var(--line)}
+    .cstep:first-child{border-top:none}
+    .caps{grid-template-columns:1fr}
+    .bg-grid{grid-template-columns:1fr;gap:34px}
+    .contact{grid-template-columns:1fr;padding:40px 30px}
+  }
+  @media(max-width:680px){
+    .navlinks{display:none}
+    .menu-btn{display:block}
+    .navlinks.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 28px;gap:16px}
+    .signals-grid{grid-template-columns:1fr 1fr}
+    section{padding:60px 0}
+    .case-top,.cstep,.result-row{padding-left:22px;padding-right:22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .cline{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>SHALVA&nbsp;JANASHVILI</div>
+    <nav class="navlinks" id="nav">
+      <a href="#work">work</a>
+      <a href="#capabilities">capabilities</a>
+      <a href="#background">background</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">menu</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Technical SEO · GA4 / GTM · Local SEO at scale · Tbilisi, GE</span>
+      <h1>I find the technical reason sites lose rankings — then <em>fix the machine</em> underneath.</h1>
+      <p class="lede">Digital marketing specialist working in high-stakes medical and travel verticals. I treat a website like an instrument: read its vitals in logs, crawl stats and Search Console, locate the fault, and repair it — from rendering and crawl budget to schema, analytics and multi-location local SEO.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View case studies →</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+    <div class="console" aria-hidden="true">
+      <div class="console-bar">
+        <i style="background:#FF6058"></i><i style="background:#FFBE2F"></i><i style="background:#28C940"></i>
+        <span class="t">site-diagnostics · live</span>
+      </div>
+      <div class="console-body" id="console"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNALS -->
+<div class="signals">
+  <div class="wrap">
+    <div class="signals-grid">
+      <div class="sig-cell"><div class="k">Experience</div><div class="v">~2.5 years</div></div>
+      <div class="sig-cell"><div class="k">Focus vertical</div><div class="v">YMYL / Medical</div></div>
+      <div class="sig-cell"><div class="k">Local SEO scale</div><div class="v">32-branch network</div></div>
+      <div class="sig-cell"><div class="k">Working languages</div><div class="v">KA · EN · RU</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>Selected work</h2>
+    </div>
+
+    <!-- CASE 1 -->
+    <article class="case">
+      <div class="case-top">
+        <div>
+          <h3>Aversi Clinic — rescuing a medical site from invisible rendering failure</h3>
+          <div class="meta">Digital Marketing Manager · 32-branch clinic network · 12/2025–present</div>
+        </div>
+        <div class="case-tags">
+          <span class="tag">Technical SEO</span><span class="tag">Rendering</span><span class="tag">Crawl budget</span><span class="tag">Schema</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cstep">
+          <div class="ctitle">◆ Symptom</div>
+          <p>Branded and high-intent keywords were bleeding clicks while average position stayed flat — the classic signature of an indexing problem, not a ranking one.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Diagnosis</div>
+          <p>GSC URL Inspection showed Googlebot caching an empty React shell: prerender.io wasn't reliably serving rendered HTML, and served nothing at all to AI crawlers like GPTBot/ClaudeBot.</p>
+          <p>Crawl-stats analysis found ~49% of Googlebot requests resolving to non-200 redirects — almost half the crawl budget wasted — plus canonical conflicts from category-ID blog URLs and misread doctor-profile pagination.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Treatment</div>
+          <p>Rebuilt the sitemap (stripped redirect &amp; duplicate URLs, dropped stale lastmod), corrected robots.txt, shipped a MedicalOrganization @graph JSON-LD architecture, and scoped the prerender remediation.</p>
+          <p>Clustered ~1,849 keywords into specialty groups to map pages and end cannibalization.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="rk">Result</span>
+        <span>Branded positions recovered: <span class="ph">[INSERT Δ]</span></span>
+        <span>Crawl budget reclaimed: <span class="ph">[INSERT %]</span></span>
+        <span>Organic clicks: <span class="ph">[INSERT % / period]</span></span>
+      </div>
+    </article>
+
+    <!-- CASE 2 -->
+    <article class="case">
+      <div class="case-top">
+        <div>
+          <h3>Axis Towers Wellness — bilingual launch SEO for a luxury spa</h3>
+          <div class="meta">Freelance · luxury wellness &amp; spa · Tbilisi</div>
+        </div>
+        <div class="case-tags">
+          <span class="tag">On-page SEO</span><span class="tag">Bilingual EN/KA</span><span class="tag">Local SEO</span><span class="tag">CRO</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cstep">
+          <div class="ctitle">◆ Brief</div>
+          <p>A premium city-centre wellness club needed a fast, bilingual site that ranks for membership and spa intent in both Georgian and English, and converts visitors into membership enquiries.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Work</div>
+          <p>Structured the multi-page architecture (membership, classes, trainers, spa, blog, FAQ), built the EN/KA content, and wired the membership enquiry funnel.</p>
+          <p>Set the on-page foundation: titles, meta, hreflang intent, image performance and local relevance signals.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Live</div>
+          <p>Shipped and maintained in production — a real, public site you can inspect, not a mockup.</p>
+          <p style="margin-top:12px"><a class="case-link" href="https://axistowerswellness.ge/" target="_blank" rel="noopener">axistowerswellness.ge ↗</a></p>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="rk">Result</span>
+        <span>Membership enquiries: <span class="ph">[INSERT #/mo]</span></span>
+        <span>Bilingual keyword coverage: <span class="ph">[INSERT #]</span></span>
+        <span>Core Web Vitals: <span class="ph">[INSERT pass %]</span></span>
+      </div>
+    </article>
+
+    <!-- CASE 3 -->
+    <article class="case">
+      <div class="case-top">
+        <div>
+          <h3>Adsocial.ge — running a Georgian link-building network</h3>
+          <div class="meta">Digital Media Planner &amp; Advertiser · freelance · 05/2025–10/2025</div>
+        </div>
+        <div class="case-tags">
+          <span class="tag">Link building</span><span class="tag">Guest posting</span><span class="tag">Off-page SEO</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cstep">
+          <div class="ctitle">◆ Role</div>
+          <p>Built and oversaw a network of high-authority Georgian sites, placing SEO-friendly guest posts for clients to lift organic visibility and brand recognition.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Approach</div>
+          <p>Matched client topics to relevant publishers, kept placements within editorial and industry standards, and optimised anchor and content strategy.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Measurement</div>
+          <p>Monitored referral traffic and backlink performance, then fed findings back into placement decisions.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="rk">Result</span>
+        <span>Placements delivered: <span class="ph">[INSERT #]</span></span>
+        <span>Referring domains gained: <span class="ph">[INSERT #]</span></span>
+        <span>Client ranking lift: <span class="ph">[INSERT Δ]</span></span>
+      </div>
+    </article>
+
+    <!-- CASE 4 -->
+    <article class="case">
+      <div class="case-top">
+        <div>
+          <h3>AVIA.GE — technical SEO &amp; paid acquisition for travel</h3>
+          <div class="meta">Digital Marketing Specialist · freelance · 01/2025–12/2025</div>
+        </div>
+        <div class="case-tags">
+          <span class="tag">Technical SEO</span><span class="tag">Google Ads</span><span class="tag">GA4/GTM</span><span class="tag">Email</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="cstep">
+          <div class="ctitle">◆ Context</div>
+          <p>A travel booking brand needing organic visibility plus efficient paid acquisition through seasonal booking peaks.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Work</div>
+          <p>Improved site structure and on-page/technical SEO, ran Google Ads during key booking windows, and built GA4/GTM tracking to read user and booking behaviour.</p>
+          <p>Produced destination content to position the brand as a travel authority and ran retention email.</p>
+        </div>
+        <div class="cstep">
+          <div class="ctitle">◆ Outcome</div>
+          <p>A measurement-led acquisition setup feeding strategy decisions rather than guesswork.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <span class="rk">Result</span>
+        <span>Organic traffic: <span class="ph">[INSERT % Δ]</span></span>
+        <span>Paid conversions: <span class="ph">[INSERT # / CPA]</span></span>
+        <span>Email repeat bookings: <span class="ph">[INSERT %]</span></span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>What I do</h2>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <h4><span class="ix">a.</span>Technical SEO</h4>
+        <ul>
+          <li>Crawl budget &amp; log analysis</li>
+          <li>Rendering &amp; JS indexation</li>
+          <li>Search Console diagnostics</li>
+          <li>Canonical &amp; sitemap architecture</li>
+          <li>Structured data / JSON-LD</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h4><span class="ix">b.</span>Analytics &amp; tracking</h4>
+        <ul>
+          <li>GA4 event &amp; conversion design</li>
+          <li>Google Tag Manager</li>
+          <li>Looker Studio reporting</li>
+          <li>Attribution &amp; funnel analysis</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h4><span class="ix">c.</span>Local SEO at scale</h4>
+        <ul>
+          <li>Multi-location GBP management</li>
+          <li>NAP &amp; branch schema</li>
+          <li>32-branch network rollout</li>
+          <li>Regional keyword mapping</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h4><span class="ix">d.</span>Paid media</h4>
+        <ul>
+          <li>Google Ads (incl. Performance Max)</li>
+          <li>Meta &amp; LinkedIn Ads</li>
+          <li>Cost-per-lead optimisation</li>
+          <li>DV360 exposure</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h4><span class="ix">e.</span>Automation</h4>
+        <ul>
+          <li>Make.com workflows</li>
+          <li>WhatsApp lead-recovery flows</li>
+          <li>Sheets-driven pipelines</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h4><span class="ix">f.</span>Content &amp; copy</h4>
+        <ul>
+          <li>Georgian-language production</li>
+          <li>YMYL / medical compliance</li>
+          <li>Service-page &amp; blog SEO copy</li>
+          <li>Bilingual EN/KA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKGROUND -->
+<section id="background">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>Background</h2>
+    </div>
+    <div class="bg-grid">
+      <div>
+        <p><strong>I came to medical SEO from medicine.</strong> My degree is in Medical Physics &amp; Engineering — which is an unusual and useful starting point for ranking a clinic. YMYL medical content lives or dies on trust and accuracy, and I can read the subject matter, not just the keywords.</p>
+        <p>From there I added the marketing stack formally: a Google Ads &amp; SEO program, and a current Business Administration &amp; Marketing degree. The combination is the point — engineering rigour applied to search, in a vertical where most marketers can't follow the medicine.</p>
+        <p>Most of my 2025 work — AVIA.GE, Flyhelp, Adsocial — was <strong>concurrent freelance</strong>, run alongside each other rather than sequentially. I now lead digital marketing in-house at a 32-branch clinic network.</p>
+        <div class="toolwrap">
+          <span class="chip">GA4</span><span class="chip">GTM</span><span class="chip">Google Ads</span><span class="chip">Meta Ads</span><span class="chip">LinkedIn Ads</span><span class="chip">DV360</span><span class="chip">Looker Studio</span><span class="chip">Ahrefs</span><span class="chip">Surfer SEO</span><span class="chip">Make.com</span><span class="chip">Excel</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl">
+          <div class="when">12/2025 – present</div>
+          <div class="what">Digital Marketing Manager</div>
+          <div class="where">Aversi Clinic — 32-branch medical network</div>
+        </div>
+        <div class="tl">
+          <div class="when">2025 · concurrent freelance</div>
+          <div class="what">Digital Marketing Specialist</div>
+          <div class="where">AVIA.GE · Flyhelp.com · Adsocial.ge</div>
+        </div>
+        <div class="tl">
+          <div class="when">11/2023 – 12/2024</div>
+          <div class="what">Advertiser</div>
+          <div class="where">Simple Step</div>
+        </div>
+        <div class="tl">
+          <div class="when">Education</div>
+          <div class="what">Business Admin &amp; Marketing — current</div>
+          <div class="where">Georgian International University</div>
+        </div>
+        <div class="tl">
+          <div class="when">2022</div>
+          <div class="what">Medical Physics &amp; Engineering</div>
+          <div class="where">Georgian Technical University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's diagnose your site.</h2>
+        <p>If your rankings are slipping and the cause isn't obvious, that's the part I like. Available for in-house and freelance technical SEO work.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:shakojanashvili6@gmail.com"><span class="ck">Email</span>shakojanashvili6@gmail.com</a>
+        <a href="tel:+995598388705"><span class="ck">Phone</span>+995 598 388 705</a>
+        <a href="https://axistowerswellness.ge/" target="_blank" rel="noopener"><span class="ck">Live</span>axistowerswellness.ge ↗</a>
+        <span style="display:flex;gap:12px;color:#9db3b1;font-family:var(--mono);font-size:15px;padding-bottom:13px"><span class="ck">Based</span>Tbilisi, Georgia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Shalva Janashvili</span>
+  <span>Technical SEO · Built single-file, no framework</span>
+</footer>
+
+<script>
+  // mobile menu
+  var mb=document.getElementById('menuBtn'),nv=document.getElementById('nav');
+  if(mb){mb.addEventListener('click',function(){nv.classList.toggle('open')});
+    nv.addEventListener('click',function(e){if(e.target.tagName==='A')nv.classList.remove('open')});}
+
+  // diagnostic console — real findings, typed out line by line
+  var lines=[
+    ['scan','aversiclinic.ge','run'],
+    ['googlebot','rendering React shell — content empty','bad'],
+    ['prerender.io','not serving rendered HTML reliably','bad'],
+    ['ai-crawlers','GPTBot / ClaudeBot — 0 bytes served','bad'],
+    ['crawl-budget','~49% of requests = non-200 redirects','bad'],
+    ['canonical','category-ID blog URLs in conflict','bad'],
+    ['action','sitemap rebuilt · robots fixed · @graph JSON-LD','sig'],
+    ['action','1,849 keywords clustered → cannibalisation resolved','sig'],
+    ['status','remediation shipped','ok']
+  ];
+  var box=document.getElementById('console');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render(upto){
+    box.innerHTML='';
+    for(var i=0;i<upto;i++){
+      var l=lines[i];
+      var cls=l[2]==='bad'?'flag-bad':l[2]==='ok'?'flag-ok':l[2]==='sig'?'sig':'val';
+      var pre=l[2]==='bad'?'✕ ':l[2]==='ok'?'✓ ':l[2]==='sig'?'» ':'· ';
+      var d=document.createElement('div');d.className='cline';
+      d.style.animationDelay=(reduce?0:0.04*i)+'s';
+      d.innerHTML='<span class="lbl">'+l[0].padEnd(13,' ').replace(/ /g,'&nbsp;')+'</span><span class="'+cls+'">'+pre+l[1]+'</span>';
+      box.appendChild(d);
+    }
+    if(upto<lines.length){var c=document.createElement('div');c.className='cline';c.innerHTML='<span class="lbl">&nbsp;</span><span class="cur"></span>';box.appendChild(c);}
+  }
+  if(reduce){render(lines.length);}
+  else{
+    var n=0;render(0);
+    var iv=setInterval(function(){n++;render(n);if(n>=lines.length){clearInterval(iv);setTimeout(function(){n=0;render(0);loop();},3200);}},650);
+    function loop(){iv=setInterval(function(){n++;render(n);if(n>=lines.length){clearInterval(iv);setTimeout(function(){n=0;render(0);loop();},3200);}},650);}
+  }
+</script>
+</body>
+</html>
